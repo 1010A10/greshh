@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Para ti 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffd1dc, #ffe4b5, #ffb347);
+      background-size: 400% 400%;
+      animation: fondo 15s ease infinite;
+    }
+
+    @keyframes fondo {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .pantalla {
+      display: none;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      max-width: 600px;
+    }
+
+    .pantalla.activa {
+      display: block;
+    }
+
+    h1 {
+      font-size: 22px;
+      color: #d1495b;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .boton {
+      background-color: #fca17d;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+      transition: background 0.3s;
+    }
+
+    .boton:hover {
+      background-color: #f88379;
+    }
+
+    .grupo-botones {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <!-- Paso 1 -->
+  <div id="pantalla1" class="pantalla activa">
+    <h1>
+      Hola linda 💕<br>
+      La verdad es que me gustas demasiado y quiero seguir a tu ladoo.<br>
+      Espero me entiendas y puedas contestar este detallito que te hice.
+    </h1>
+    <button class="boton" onclick="mostrarPantalla('pantalla2')">seguirrr</button>
+  </div>
+
+  <!-- Paso 2 -->
+  <div id="pantalla2" class="pantalla">
+    <h1>
+      La verdad es que me encantas,<br>
+      no quiero perderte y créeme que daré lo mejor, linda 💖
+    </h1>
+    <button class="boton" onclick="mostrarPantalla('pantalla3')">seguirr</button>
+  </div>
+
+  <!-- Paso 3 -->
+  <div id="pantalla3" class="pantalla">
+    <h1>
+      Perdón por mis errores, prometo mejorar.<br>
+      ¿Quieres volver conmigo?
+    </h1>
+    <div class="grupo-botones">
+      <button class="boton" onclick="mostrarPantalla('pantallaSi')">Sí 💗</button>
+      <button class="boton" onclick="mostrarPantalla('pantallaNo')">No 💔</button>
+    </div>
+  </div>
+
+  <!-- Si dijo SÍ -->
+  <div id="pantallaSi" class="pantalla">
+    <h1>
+      Muchas gracias mi amor 💖<br>
+      Prometo que mejoraremos, te amoo 😘
+    </h1>
+    <button class="boton" onclick="mostrarPantalla('pantalla3')">Regresar</button>
+  </div>
+
+  <!-- Si dijo NO -->
+  <div id="pantallaNo" class="pantalla">
+    <h1>
+      Respuesta incorrecta 😢<br>
+      Vuelve a intentarlo...
+    </h1>
+    <button class="boton" onclick="mostrarPantalla('pantalla3')">Regresar</button>
+  </div>
+
+  <script>
+    function mostrarPantalla(id) {
+      document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+      document.getElementById(id).classList.add('activa');
+    }
+  </script>
+</body>
+</html>
